@@ -1,53 +1,59 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
-
-export const Colors = {
-  light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+/**
+ * Thème professionnel Smart Factory Platform
+ */
+export const Theme = {
+  colors: {
+    background: '#0C1222',
+    surface: '#1A2332',
+    surfaceElevated: '#1E293B',
+    border: '#334155',
+    borderLight: 'rgba(51, 65, 85, 0.5)',
+    text: '#F8FAFC',
+    textSecondary: '#94A3B8',
+    textMuted: '#64748B',
+    primary: '#2563EB',
+    primaryLight: 'rgba(37, 99, 235, 0.15)',
+    success: '#10B981',
+    successLight: 'rgba(16, 185, 129, 0.2)',
+    warning: '#F59E0B',
+    warningLight: 'rgba(245, 158, 11, 0.2)',
+    error: '#EF4444',
+    errorLight: 'rgba(239, 68, 68, 0.2)',
   },
-  dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+  spacing: {
+    xs: 4,
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 20,
+    xxl: 24,
+    xxxl: 32,
+  },
+  radius: {
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 20,
+    full: 9999,
+  },
+  typography: {
+    title: { fontSize: 24, fontWeight: '700' as const, letterSpacing: 0.2 },
+    subtitle: { fontSize: 18, fontWeight: '600' as const },
+    body: { fontSize: 16 },
+    bodySmall: { fontSize: 14 },
+    caption: { fontSize: 12 },
+    label: { fontSize: 13, fontWeight: '600' as const },
   },
 };
 
+// Compatibilité
+export const Colors = {
+  light: { text: '#11181C', background: '#fff', icon: '#687076', tint: '#0a7ea4' },
+  dark: { text: '#F8FAFC', background: '#0C1222', icon: '#94A3B8', tint: '#60A5FA' },
+};
 export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
+  default: { sans: 'normal', serif: 'serif', mono: 'monospace' },
+  web: { sans: "system-ui, sans-serif", serif: "Georgia, serif", mono: "monospace" },
 });
